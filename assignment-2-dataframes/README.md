@@ -54,3 +54,7 @@ While the application runs, open `http://localhost:4040`:
 - DAG Visualization: inspect stage dependencies and shuffle operations.
 
 Capture your own screenshots during execution; screenshots are intentionally not fabricated or committed as if the program had already run.
+
+## Required screenshot evidence
+
+See [EVIDENCE_CAPTURE_GUIDE.md](EVIDENCE_CAPTURE_GUIDE.md) for a screenshot checklist. Capture genuine output from the running application, including the schema, data cleaning, revenue tables, top products, high-value transactions, RDD/DataFrame comparison, and extended query plan. The workflow also preserves the application's actual console output as an execution log, but the log does not replace screenshots requested by the instructor.
