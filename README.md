@@ -45,6 +45,13 @@ The program loads a transaction CSV into a DataFrame, prints its schema, checks 
 ### Assignment 3
 The program uses the Pima Indians Diabetes dataset (768 records, 8 numeric input features and a binary Outcome target), treats documented zero-as-missing markers in selected clinical measurements as missing, imputes them with medians, assembles and scales features, trains Logistic Regression, Decision Tree, and Random Forest classifiers, compares accuracy/precision/recall/F1, selects the best model by F1, and predicts two example records.
 
+## Verified execution
+
+The GitHub Actions workflow compiles the Scala sources and runs all three applications on Java 17. The latest full run passed all three application steps:
+[View successful build and execution](https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/actions/runs/46178799398).
+
+Measured Assignment 3 metrics and example predictions are recorded in [assignment-3-mllib/model-results.md](assignment-3-mllib/model-results.md).
+
 ## Important notes
 
 - The student and sales CSVs are small **synthetic teaching datasets** created for these tasks; they are not real student or customer records.
