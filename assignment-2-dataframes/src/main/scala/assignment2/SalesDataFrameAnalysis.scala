@@ -125,6 +125,19 @@ object SalesDataFrameAnalysis {
       println("\n11) Spark UI:")
       println("Open http://localhost:4040 while this application is running.")
       println("Use SQL tab for query plans and Jobs/Stages for execution DAGs.")
+
+      // Optional pause for capturing genuine Spark UI screenshots. It is off
+      // by default, so automated CI execution is not delayed.
+      val holdSeconds = sys.env.get("SPARK_UI_HOLD_SECONDS")
+        .flatMap(value => scala.util.Try(value.toInt).toOption)
+        .filter(_ > 0)
+        .getOrElse(0)
+      if (holdSeconds > 0) {
+        println(s"Keeping Spark UI available for $holdSeconds seconds for evidence capture.")
+        println("Open http://localhost:4040 and capture SQL, Jobs, Stages, and DAG views.")
+        Thread.sleep(holdSeconds.toLong * 1000L)
+      }
+
       println("\nAssignment 2 completed successfully.")
     } finally {
       spark.stop()
