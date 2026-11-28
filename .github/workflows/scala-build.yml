@@ -29,3 +29,12 @@ jobs:
         run: sbt -batch "runMain assignment2.SalesDataFrameAnalysis"
       - name: Run Assignment 3 - MLlib
         run: sbt -batch "runMain assignment3.DiabetesMLPipeline"
+      - name: Package source code and datasets
+        run: |
+          zip -r BDA-Assignments-2026-source.zip README.md SUBMISSION_CHECKLIST.md build.sbt project assignment-1-rdds assignment-2-dataframes assignment-3-mllib docs .gitignore
+      - name: Upload source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: BDA-Assignments-2026-source
+          path: BDA-Assignments-2026-source.zip
+          retention-days: 30
