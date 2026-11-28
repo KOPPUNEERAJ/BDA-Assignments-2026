@@ -7,10 +7,15 @@ The assignment asks for screenshots of the analytical operations. Capture them f
 From the repository root:
 
 ```bash
+# Linux/macOS
+SPARK_UI_HOLD_SECONDS=120 sbt "runMain assignment2.SalesDataFrameAnalysis"
+
+# Windows PowerShell
+$env:SPARK_UI_HOLD_SECONDS="120"
 sbt "runMain assignment2.SalesDataFrameAnalysis"
 ```
 
-Keep the application running while you capture the console output and Spark UI. The application opens Spark UI at:
+The optional `SPARK_UI_HOLD_SECONDS` setting keeps the Spark application alive for 120 seconds after its calculations finish, so you have time to open the UI and capture genuine screenshots. It is disabled by default and does not delay the normal GitHub Actions run. Capture console output from the terminal and the live Spark UI during this hold period. The application opens Spark UI at:
 
 ```
 http://localhost:4040
