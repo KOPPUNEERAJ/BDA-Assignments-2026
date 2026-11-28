@@ -23,3 +23,9 @@ jobs:
         uses: sbt/setup-sbt@v1
       - name: Compile all three assignments
         run: sbt -batch clean compile
+      - name: Run Assignment 1 - RDDs
+        run: sbt -batch "runMain assignment1.StudentRDDAnalysis"
+      - name: Run Assignment 2 - DataFrames
+        run: sbt -batch "runMain assignment2.SalesDataFrameAnalysis"
+      - name: Run Assignment 3 - MLlib
+        run: sbt -batch "runMain assignment3.DiabetesMLPipeline"
