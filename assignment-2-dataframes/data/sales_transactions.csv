@@ -1,0 +1,40 @@
+TransactionID,ProductName,Category,StoreLocation,QuantitySold,UnitPrice,TransactionDate
+T001,Laptop,Electronics,Delhi,2,55000,2026-01-03
+T002,Mouse,Electronics,Mumbai,18,650,2026-01-03
+T003,Office Chair,Furniture,Delhi,4,4200,2026-01-04
+T004,Notebook Pack,Stationery,Chennai,30,120,2026-01-04
+T005,Monitor,Electronics,Bengaluru,3,14500,2026-01-05
+T006,Desk,Furniture,Mumbai,2,8900,2026-01-05
+T007,Pen Set,Stationery,Delhi,45,80,2026-01-06
+T008,Keyboard,Electronics,Chennai,12,1100,2026-01-06
+T009,Bookshelf,Furniture,Bengaluru,3,6100,2026-01-07
+T010,Printer,Electronics,Delhi,2,12500,2026-01-07
+T011,Notebook Pack,Stationery,Mumbai,25,120,2026-01-08
+T012,Laptop,Electronics,Chennai,1,58000,2026-01-08
+T013,Office Chair,Furniture,Delhi,5,4200,2026-01-09
+T014,Mouse,Electronics,Bengaluru,22,650,2026-01-09
+T015,Desk,Furniture,Chennai,2,9200,2026-01-10
+T016,Pen Set,Stationery,Mumbai,50,80,2026-01-10
+T017,Monitor,Electronics,Delhi,4,14500,2026-01-11
+T018,Bookshelf,Furniture,Mumbai,2,6100,2026-01-11
+T019,Keyboard,Electronics,Bengaluru,15,1100,2026-01-12
+T020,Notebook Pack,Stationery,Chennai,35,120,2026-01-12
+T021,Printer,Electronics,Mumbai,1,12500,2026-01-13
+T022,Desk,Furniture,Delhi,1,8900,2026-01-13
+T023,Office Chair,Furniture,Bengaluru,3,4300,2026-01-14
+T024,Mouse,Electronics,Chennai,20,650,2026-01-14
+T025,Laptop,Electronics,Bengaluru,2,56000,2026-01-15
+T026,Pen Set,Stationery,Delhi,60,80,2026-01-15
+T027,Monitor,Electronics,Mumbai,2,14800,2026-01-16
+T028,Bookshelf,Furniture,Chennai,4,5900,2026-01-16
+T029,Keyboard,Electronics,Delhi,10,1100,2026-01-17
+T030,Notebook Pack,Stationery,Bengaluru,28,125,2026-01-17
+T031,Printer,Electronics,Chennai,2,12900,2026-01-18
+T032,Desk,Furniture,Mumbai,3,9000,2026-01-18
+T033,Office Chair,Furniture,Chennai,4,4100,2026-01-19
+T034,Mouse,Electronics,Delhi,25,675,2026-01-19
+T035,Pen Set,Stationery,Bengaluru,42,85,2026-01-20
+T036,Laptop,Electronics,Mumbai,1,55000,2026-01-20
+T037,Bad Qty,Stationery,Delhi,0,90,2026-01-21
+T038,Bad Price,Electronics,Chennai,3,-150,2026-01-21
+T039,Bad Date,Furniture,Mumbai,1,2000,not-a-date
