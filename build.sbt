@@ -7,6 +7,11 @@ lazy val sparkVersion = "3.5.6"
 lazy val root = (project in file("."))
   .settings(
     name := "BDA-Assignments-2026",
+    Compile / unmanagedSourceDirectories ++= Seq(
+      baseDirectory.value / "assignment-1-rdds" / "src" / "main" / "scala",
+      baseDirectory.value / "assignment-2-dataframes" / "src" / "main" / "scala",
+      baseDirectory.value / "assignment-3-mllib" / "src" / "main" / "scala"
+    ),
     libraryDependencies ++= Seq(
       "org.apache.spark" %% "spark-core" % sparkVersion,
       "org.apache.spark" %% "spark-sql" % sparkVersion,
