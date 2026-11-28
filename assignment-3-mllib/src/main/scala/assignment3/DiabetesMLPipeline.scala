@@ -23,11 +23,13 @@ object DiabetesMLPipeline {
   case class ModelResult(name: String, model: PipelineModel, scores: Scores)
 
   private def prepareFeatures(input: DataFrame): DataFrame = {
-    zeroMeansMissing.foldLeft(input) { (df, field) =>
-      df.withColumn(
-        field,
-        when(col(field) === 0.0, lit(Double.NaN)).otherwise(col(field))
-      )
+    featureColumns.foldLeft(input) { (df, field) =>
+      val missing = if (zeroMeansMissing.contains(field)) {
+        col(field).isNull || (col(field) === 0.0)
+      } else {
+        col(field).isNull
+      }
+      df.withColumn(field, when(missing, lit(Double.NaN)).otherwise(col(field)))
     }
   }
 
