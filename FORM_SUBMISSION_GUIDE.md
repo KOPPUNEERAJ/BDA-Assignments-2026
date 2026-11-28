@@ -1,30 +1,33 @@
 # Google Form Submission Guide — BDA (23AID302)
 
-This guide follows the exact fields visible on pages 2–4 of the Google Form. The source ZIPs and datasets are produced by the repository's GitHub Actions workflow.
+This guide follows the form pages and fields shown in the student's screenshots.
 
-Repository:
+Public repository:
 https://github.com/KOPPUNEERAJ/BDA-Assignments-2026
 
-## Page 2 of 4 — Assignment 1: Scala Programming and Distributed Data Processing Using RDDs
+## Assignment 1 — Scala Programming and Distributed Data Processing Using RDDs
 
 | Google Form field | What to enter |
 |---|---|
 | Source Code Link (GitHub Preferred) | https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/tree/main/assignment-1-rdds |
 | Source Code ZIP File (Google Drive Link) | Upload `Assignment-1-RDDs-Source.zip` to Google Drive and paste its shareable link. |
-| Assignment 1 - Dataset Link | Custom synthetic student dataset created for this assignment; no external original download URL. |
+| Assignment 1 - Dataset Link | https://raw.githubusercontent.com/KOPPUNEERAJ/BDA-Assignments-2026/main/assignment-1-rdds/data/students.csv |
 | Dataset Upload (Below 10 MB) | Upload `students.csv` from `assignment-1-rdds/data/` and paste its Google Drive shareable link. |
 
-## Page 3 of 4 — Assignment 2: DataFrame Operations and Spark Architecture
+The student CSV is a small synthetic coursework dataset, created specifically for this assignment. Its raw GitHub URL above is a public downloadable copy, not an external third-party original source.
+
+## Assignment 2 — DataFrame Operations and Spark Architecture
 
 | Google Form field | What to enter |
 |---|---|
+| Source Code Link (GitHub Preferred) | https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/tree/main/assignment-2-dataframes |
 | Source Code ZIP File (Google Drive Link) | Upload `Assignment-2-DataFrames-Source.zip` to Google Drive and paste its shareable link. |
-| Dataset Link | Custom synthetic sales dataset created for this assignment; no external original download URL. |
+| Dataset Link | https://raw.githubusercontent.com/KOPPUNEERAJ/BDA-Assignments-2026/main/assignment-2-dataframes/data/sales_transactions.csv |
 | Dataset Upload (Below 10 MB) | Upload `sales_transactions.csv` from `assignment-2-dataframes/data/` and paste its Google Drive shareable link. |
 
-The screenshot for this page does not show a GitHub Source Code Link field, so none is listed here.
+The sales CSV is a small synthetic coursework dataset created specifically for this assignment. Its raw GitHub URL above is the public downloadable copy.
 
-## Page 4 of 4 — Assignment 3: Machine Learning Pipeline Using Spark MLlib
+## Assignment 3 — Machine Learning Pipeline Using Spark MLlib
 
 | Google Form field | What to enter |
 |---|---|
@@ -33,32 +36,26 @@ The screenshot for this page does not show a GitHub Source Code Link field, so n
 | Dataset Link | https://raw.githubusercontent.com/plotly/datasets/master/diabetes.csv |
 | Dataset Upload (Below 10 MB) | Upload `diabetes.csv` from `assignment-3-mllib/data/` and paste its Google Drive shareable link. |
 
-## ZIP and dataset files
+The diabetes dataset is the Pima Indians Diabetes dataset mirrored in the Plotly public datasets repository. Preserve attribution when redistributing it.
 
-The Actions artifact named `BDA-Assignments-2026-Form-Submission-Bundle` contains:
+## Latest GitHub Actions artifact
 
-- `Assignment-1-RDDs-Source.zip`
-- `Assignment-2-DataFrames-Source.zip`
-- `Assignment-3-MLlib-Source.zip`
-- `BDA-Assignments-2026-Complete-Source.zip`
-- `students.csv`
-- `sales_transactions.csv`
-- `diabetes.csv`
+After the latest successful workflow run, download the artifact named `BDA-Assignments-2026-Form-Submission-Bundle`. It contains the three individual source ZIPs, a complete source ZIP, the three CSV datasets, and application execution logs. The Assignment 2 log is execution evidence, but it is not a replacement for requested screenshots of the live Spark UI or screenshots your instructor explicitly requires.
 
-The ZIPs include the root sbt build configuration and their corresponding assignment folder(s), source code, README, and dataset.
+## Drive sharing checklist
 
-## Before submitting
+For each of the three ZIP files and three CSV files:
+1. Open Share in Google Drive.
+2. Set General access to **Anyone with the link — Viewer**, if allowed by your institution; otherwise add the evaluator's account.
+3. Open the share link in an incognito/private browser window while signed out.
+4. Check that each ZIP opens and contains the correct Scala source, README, build configuration, and assignment data.
 
-1. Upload the three assignment ZIPs and three CSVs to Google Drive.
-2. For each uploaded file, set General access to **Anyone with the link — Viewer** if your institution permits this, or share with the faculty evaluator's account.
-3. Open each link in a private/incognito browser to verify that the evaluator can access it.
-4. The GitHub repository is currently private. Either change its visibility to Public or grant the evaluator access before submitting GitHub URLs.
-5. The synthetic student and sales CSVs were generated for this coursework. Do not present them as externally published original datasets.
-6. Add any name/roll-number details requested elsewhere in the form yourself.
+## Assignment 2 screenshots
 
-## Execution verification
+The assignment asks for screenshots of the analytical operations. Run the application and capture genuine screenshots of its actual output. The checklist in `assignment-2-dataframes/EVIDENCE_CAPTURE_GUIDE.md` describes what to capture. Do not claim the CI execution log is a screenshot.
 
-The applications were compiled and run successfully by GitHub Actions on Java 17. The recorded CI run is:
-https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/actions/runs/46178799398
+## Final submission
 
-Measured MLlib metrics are recorded in `assignment-3-mllib/model-results.md`.
+- Ensure all 12 form fields contain the intended values above.
+- Check all six Drive links in an incognito window.
+- Submit the Google Form and retain the on-screen response confirmation.
