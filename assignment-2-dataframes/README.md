@@ -58,3 +58,7 @@ Capture your own screenshots during execution; screenshots are intentionally not
 ## Required screenshot evidence
 
 See [EVIDENCE_CAPTURE_GUIDE.md](EVIDENCE_CAPTURE_GUIDE.md) for a screenshot checklist. Capture genuine output from the running application, including the schema, data cleaning, revenue tables, top products, high-value transactions, RDD/DataFrame comparison, and extended query plan. The workflow also preserves the application's actual console output as an execution log, but the log does not replace screenshots requested by the instructor.
+
+## Keeping Spark UI open for screenshots
+
+Set `SPARK_UI_HOLD_SECONDS=120` before running the application to keep the Spark UI available for two minutes after the calculations finish. On Windows PowerShell, run `$env:SPARK_UI_HOLD_SECONDS="120"` first. See [EVIDENCE_CAPTURE_GUIDE.md](EVIDENCE_CAPTURE_GUIDE.md) for the complete screenshot checklist. The setting is optional and defaults to zero, so CI runs are not delayed.
