@@ -34,7 +34,7 @@ jobs:
           zip -r Assignment-1-RDDs-Source.zip build.sbt project/build.properties assignment-1-rdds
           zip -r Assignment-2-DataFrames-Source.zip build.sbt project/build.properties assignment-2-dataframes
           zip -r Assignment-3-MLlib-Source.zip build.sbt project/build.properties assignment-3-mllib
-          zip -r BDA-Assignments-2026-Complete-Source.zip README.md SUBMISSION_CHECKLIST.md build.sbt project/build.properties assignment-1-rdds assignment-2-dataframes assignment-3-mllib docs .gitignore .github
+          zip -r BDA-Assignments-2026-Complete-Source.zip README.md FORM_SUBMISSION_GUIDE.md SUBMISSION_CHECKLIST.md build.sbt project/build.properties assignment-1-rdds assignment-2-dataframes assignment-3-mllib docs .gitignore .github
       - name: Upload form submission bundle
         uses: actions/upload-artifact@v4
         with:
