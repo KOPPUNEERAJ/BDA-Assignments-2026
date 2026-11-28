@@ -37,7 +37,7 @@ The applications use local[*] by default so that they can run on a laptop. To su
 ## Assignment deliverables
 
 ### Assignment 1
-The program defines a Student entity, loads the supplied student CSV into an RDD, displays records, filters marks above 75, computes department counts and averages, finds the highest scorer, and demonstrates transformations, actions, lazy evaluation, lineage/DAG inspection, partitions, and cluster execution concepts.
+The program parses the supplied small synthetic CSV into a Scala collection of `Student` objects, converts that collection to an RDD with `sc.parallelize()`, displays records, filters marks above 75, computes department counts, overall and department averages, finds the highest scorer, and demonstrates transformations, actions, lazy evaluation, lineage/DAG inspection, partitions, and cluster execution concepts.
 
 ### Assignment 2
 The program loads a transaction CSV into a DataFrame, prints its schema, checks invalid values, derives transaction revenue, reports category and location summaries, lists the five best-selling products by units sold, filters transactions above ₹10,000, compares RDD and DataFrame aggregations, and prints the optimized/physical query plans.
@@ -48,7 +48,7 @@ The program uses the Pima Indians Diabetes dataset (768 records, 8 numeric input
 ## Verified execution
 
 The GitHub Actions workflow compiles the Scala sources and runs all three applications on Java 17. The latest full run passed all three application steps:
-[View successful build and execution](https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/actions/runs/46178799398).
+[View latest successful build and execution](https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/actions/runs/46186123366).
 
 Measured Assignment 3 metrics and example predictions are recorded in [assignment-3-mllib/model-results.md](assignment-3-mllib/model-results.md).
 
@@ -57,7 +57,7 @@ Measured Assignment 3 metrics and example predictions are recorded in [assignmen
 - The student and sales CSVs are small **synthetic teaching datasets** created for these tasks; they are not real student or customer records.
 - The diabetes file is a public mirror of the Pima Indians Diabetes Database. Dataset source and attribution are documented in the Assignment 3 README. This coursework model is for learning only and is **not a medical diagnostic tool**.
 - The dataset files are below the form's 10 MB limit.
-- No performance numbers or screenshots are fabricated. Run each application in your Spark environment, save your own console/Spark UI screenshots, and use the actual metrics printed by your run in the final report.
+- No performance numbers or screenshots are fabricated. The latest submission bundle contains the real application execution logs. Run each application locally if you need screenshots of the live console or Spark UI; use the actual metrics printed by your run in the final report.
 - Add your official name and roll number to the submission cover page before submitting.
 
 ## Screenshots to capture after running
