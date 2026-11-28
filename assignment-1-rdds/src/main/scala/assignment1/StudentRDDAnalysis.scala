@@ -1,6 +1,7 @@
 package assignment1
 
 import org.apache.spark.{SparkConf, SparkContext}
+import scala.io.Source
 
 case class Student(
     studentId: String,
@@ -36,14 +37,28 @@ object StudentRDDAnalysis {
       println("\n=== ASSIGNMENT 1: STUDENT PERFORMANCE USING SPARK RDDs ===")
       println(s"Input CSV: $input")
 
-      // textFile creates a distributed RDD. zipWithIndex removes the header safely.
-      val lines = sc.textFile(input)
-      val studentsRDD = lines.zipWithIndex()
-        .filter { case (_, index) => index > 0 }
-        .map { case (line, _) => parseStudent(line) }
-        .cache()
+      // This coursework CSV is deliberately small, so first create a Scala
+      // collection of Student objects and then parallelize it as requested.
+      // For large production datasets, use sc.textFile(input) directly so the
+      // file is read in distributed partitions instead of collecting on driver.
+      val source = Source.fromFile(input, "UTF-8")
+      val studentCollection = try {
+        source.getLines()
+          .drop(1) // remove the CSV header
+          .filter(_.trim.nonEmpty)
+          .map(parseStudent)
+          .toVector
+      } finally {
+        source.close()
+      }
+      require(studentCollection.nonEmpty, s"No student records found in $input")
 
-      println(s"Number of partitions: ${studentsRDD.getNumPartitions}")
+      println(s"Scala collection created with ${studentCollection.size} Student objects.")
+      val partitionCount = math.max(1, math.min(studentCollection.size, sc.defaultParallelism))
+      val studentsRDD = sc.parallelize(studentCollection, partitionCount).cache()
+      println(s"Converted the Student collection into an RDD using sc.parallelize().")
+      println(s"Number of RDD partitions: ${studentsRDD.getNumPartitions}")
+
       println("\n1) All student records:")
       studentsRDD.collect().sortBy(_.studentId).foreach(println)
 
@@ -62,7 +77,16 @@ object StudentRDDAnalysis {
         println(f"$department%-12s $count%d")
       }
 
-      println("\n4) Average marks in each department:")
+      println("\n4) Overall average marks of all students:")
+      val (totalMarks, totalStudents) = studentsRDD
+        .map(student => (student.marks, 1L))
+        .reduce { case ((sumA, countA), (sumB, countB)) =>
+          (sumA + sumB, countA + countB)
+        }
+      val overallAverage = totalMarks / totalStudents
+      println(f"Total marks: $totalMarks%.2f | Student count: $totalStudents%d | Overall average: $overallAverage%.2f")
+
+      println("\n5) Average marks in each department:")
       val departmentAverages = studentsRDD
         .map(student => (student.department, (student.marks, 1L)))
         .reduceByKey { case ((sumA, countA), (sumB, countB)) =>
@@ -73,22 +97,22 @@ object StudentRDDAnalysis {
         println(f"$department%-12s $average%.2f")
       }
 
-      println("\n5) Student with the highest marks:")
+      println("\n6) Student with the highest marks:")
       val highest = studentsRDD.reduce { (left, right) =>
         if (left.marks >= right.marks) left else right
       }
       println(highest)
 
-      println("\n6) Additional transformation/action example:")
+      println("\n7) Additional transformation/action example:")
       val departmentMarkPairs = studentsRDD.map(s => (s.department, s.marks))
       println("RDD lineage before the action (toDebugString):")
       println(departmentMarkPairs.reduceByKey(_ + _).toDebugString)
       println(s"Action count() returns ${departmentMarkPairs.count()} student rows.")
 
-      println("\n7) RDD transformation vs action:")
+      println("\n8) RDD transformation vs action:")
       println("Transformations: map, filter, reduceByKey. They create new RDDs lazily.")
       println("Actions: collect, count, reduce. They trigger execution and return/produce results.")
-      println("\n8) DAG and cluster execution:")
+      println("\n9) DAG and cluster execution:")
       println("The lineage above shows dependencies between RDDs. reduceByKey introduces a shuffle.")
       println("Open the Spark UI while the application runs (default http://localhost:4040).")
       println("Jobs -> Stages -> DAG Visualization shows stages, tasks, and shuffle boundaries.")
