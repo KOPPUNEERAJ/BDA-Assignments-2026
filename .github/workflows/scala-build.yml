@@ -29,12 +29,22 @@ jobs:
         run: sbt -batch "runMain assignment2.SalesDataFrameAnalysis"
       - name: Run Assignment 3 - MLlib
         run: sbt -batch "runMain assignment3.DiabetesMLPipeline"
-      - name: Package source code and datasets
+      - name: Package separate assignment ZIPs and complete repository
         run: |
-          zip -r BDA-Assignments-2026-source.zip README.md SUBMISSION_CHECKLIST.md build.sbt project assignment-1-rdds assignment-2-dataframes assignment-3-mllib docs .gitignore
-      - name: Upload source ZIP
+          zip -r Assignment-1-RDDs-Source.zip build.sbt project assignment-1-rdds
+          zip -r Assignment-2-DataFrames-Source.zip build.sbt project assignment-2-dataframes
+          zip -r Assignment-3-MLlib-Source.zip build.sbt project assignment-3-mllib
+          zip -r BDA-Assignments-2026-Complete-Source.zip README.md SUBMISSION_CHECKLIST.md build.sbt project assignment-1-rdds assignment-2-dataframes assignment-3-mllib docs .gitignore .github
+      - name: Upload form submission bundle
         uses: actions/upload-artifact@v4
         with:
-          name: BDA-Assignments-2026-source
-          path: BDA-Assignments-2026-source.zip
+          name: BDA-Assignments-2026-Form-Submission-Bundle
+          path: |
+            Assignment-1-RDDs-Source.zip
+            Assignment-2-DataFrames-Source.zip
+            Assignment-3-MLlib-Source.zip
+            BDA-Assignments-2026-Complete-Source.zip
+            assignment-1-rdds/data/students.csv
+            assignment-2-dataframes/data/sales_transactions.csv
+            assignment-3-mllib/data/diabetes.csv
           retention-days: 30
