@@ -37,8 +37,8 @@ sbt "runMain assignment1.StudentRDDAnalysis assignment-1-rdds/data/students.csv"
 ## Requirements mapped to code
 
 1. **Entity class:** `Student` contains Student ID, name, department, semester, and marks.
-2. **RDD creation:** `sc.textFile`, header removal using `zipWithIndex`, and conversion to `RDD[Student]`.
-3. **RDD operations:** `collect` displays records; `filter` selects marks above 75; `map + reduceByKey` counts department membership; `reduceByKey` calculates department averages; `reduce` finds the top student.
+2. **RDD creation:** The small coursework CSV is parsed into a Scala `Seq[Student]`, then converted into an RDD with `sc.parallelize(studentCollection, partitionCount)`. The README explains that large production files should use `sc.textFile` directly to avoid loading all records onto the driver.
+3. **RDD operations:** `collect` displays records; `filter` selects marks above 75; `map + reduceByKey` counts department membership; `reduce` calculates the overall class average; `reduceByKey` calculates department averages; `reduce` finds the top student.
 4. **Transformations vs actions:** examples and explanation printed by the application.
 5. **Lazy evaluation:** RDD transformations are declared before the action `collect()` or `count()` triggers execution.
 6. **DAG:** `toDebugString` prints lineage. The Spark UI DAG Visualization displays the executed job/stage graph.
