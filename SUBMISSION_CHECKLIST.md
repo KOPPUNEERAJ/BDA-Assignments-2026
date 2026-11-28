@@ -9,13 +9,15 @@
 ## Assignment 1 — RDDs
 - [ ] Run `sbt "runMain assignment1.StudentRDDAnalysis"`.
 - [ ] Capture all-record and marks-above-75 output.
-- [ ] Capture department counts, averages, and highest-mark student.
+- [ ] Capture department counts, overall average (80.88 for the supplied data), department averages, and highest-mark student.
+- [ ] Verify that the implementation creates a Scala Student collection and uses `sc.parallelize()` to form the RDD.
 - [ ] Capture the RDD lineage and Spark UI DAG / Jobs / Stages views.
 - [ ] Be ready to explain lazy transformations, actions, partitions, tasks, executors, and shuffle.
 
 ## Assignment 2 — DataFrames
 - [ ] Run `sbt "runMain assignment2.SalesDataFrameAnalysis"`.
 - [ ] Capture schema, invalid rows, transaction revenue, category revenue, top five products, location revenue, and >₹10,000 transactions.
+- [ ] Follow `assignment-2-dataframes/EVIDENCE_CAPTURE_GUIDE.md` and include genuine screenshots of all analytical operations.
 - [ ] Capture the RDD/DataFrame category-revenue comparison.
 - [ ] Capture the extended DataFrame query plan and Spark UI DAG / SQL views.
 
@@ -29,7 +31,8 @@
 
 ## Final Google Form
 - [ ] Add the GitHub repository URL.
-- [ ] Create a ZIP of the complete source code and upload it to Google Drive.
+- [ ] Upload the latest three assignment ZIPs from the newest successful GitHub Actions bundle to Google Drive (replace older ZIPs after code changes).
 - [ ] Provide each dataset source URL where requested.
 - [ ] Upload each dataset separately to Google Drive with sharing enabled for the evaluator.
-- [ ] Verify all share links in a private/incognito browser before submitting.
+- [ ] Verify all six Drive share links in a private/incognito browser before submitting.
+- [ ] Keep the public GitHub repository accessible to the evaluator.
