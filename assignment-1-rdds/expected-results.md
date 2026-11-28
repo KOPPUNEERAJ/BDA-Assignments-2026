@@ -6,6 +6,7 @@ These summary values are independently calculated from the committed synthetic C
 
 - Student records: **24**
 - Students with marks strictly greater than 75: **16**
+- Overall average marks: **80.88** (1,941 total marks across 24 students)
 - Highest scorer: **S012 — Kiara (AI), 97 marks**
 
 ## Department statistics
