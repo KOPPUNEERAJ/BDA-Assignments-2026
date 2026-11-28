@@ -1,0 +1,13 @@
+target/
+project/target/
+project/project/
+.metals/
+.bsp/
+.idea/
+.vscode/
+.sparkStaging/
+spark-warehouse/
+derby.log
+metastore_db/
+*.log
+.DS_Store
