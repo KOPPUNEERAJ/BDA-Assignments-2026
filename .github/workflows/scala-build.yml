@@ -24,11 +24,20 @@ jobs:
       - name: Compile all three assignments
         run: sbt -batch clean compile
       - name: Run Assignment 1 - RDDs
-        run: sbt -batch "runMain assignment1.StudentRDDAnalysis"
+        shell: bash
+        run: |
+          set -o pipefail
+          sbt -batch "runMain assignment1.StudentRDDAnalysis" 2>&1 | tee Assignment-1-Execution-Log.txt
       - name: Run Assignment 2 - DataFrames
-        run: sbt -batch "runMain assignment2.SalesDataFrameAnalysis"
+        shell: bash
+        run: |
+          set -o pipefail
+          sbt -batch "runMain assignment2.SalesDataFrameAnalysis" 2>&1 | tee Assignment-2-Execution-Log.txt
       - name: Run Assignment 3 - MLlib
-        run: sbt -batch "runMain assignment3.DiabetesMLPipeline"
+        shell: bash
+        run: |
+          set -o pipefail
+          sbt -batch "runMain assignment3.DiabetesMLPipeline" 2>&1 | tee Assignment-3-Execution-Log.txt
       - name: Package separate assignment ZIPs and complete repository
         run: |
           zip -r Assignment-1-RDDs-Source.zip build.sbt project/build.properties assignment-1-rdds
@@ -44,6 +53,10 @@ jobs:
             Assignment-2-DataFrames-Source.zip
             Assignment-3-MLlib-Source.zip
             BDA-Assignments-2026-Complete-Source.zip
+            Assignment-1-Execution-Log.txt
+            Assignment-2-Execution-Log.txt
+            Assignment-3-Execution-Log.txt
+            assignment-2-dataframes/EVIDENCE_CAPTURE_GUIDE.md
             assignment-1-rdds/data/students.csv
             assignment-2-dataframes/data/sales_transactions.csv
             assignment-3-mllib/data/diabetes.csv
