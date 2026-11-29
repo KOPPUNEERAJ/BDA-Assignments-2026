@@ -48,7 +48,7 @@ The program uses the Pima Indians Diabetes dataset (768 records, 8 numeric input
 ## Verified execution
 
 The GitHub Actions workflow compiles the Scala sources and runs all three applications on Java 17. The latest full run passed all three application steps:
-[View latest successful build and execution](https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/actions/runs/46186123366).
+[View latest successful build and execution](https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/actions/runs/46186474174).
 
 Measured Assignment 3 metrics and example predictions are recorded in [assignment-3-mllib/model-results.md](assignment-3-mllib/model-results.md).
 
