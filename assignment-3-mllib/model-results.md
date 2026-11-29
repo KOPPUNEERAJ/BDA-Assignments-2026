@@ -37,7 +37,7 @@ These are predictions for two illustrative feature rows created for the assignme
 
 The GitHub Actions run compiled the project and ran all three applications successfully on Java 17:
 
-https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/actions/runs/46178799398
+https://github.com/KOPPUNEERAJ/BDA-Assignments-2026/actions/runs/46186474174
 
 The reported model results are from this actual run, not estimates.
 
